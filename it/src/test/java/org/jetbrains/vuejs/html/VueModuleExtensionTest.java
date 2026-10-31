@@ -6,6 +6,9 @@ import consulo.application.WriteAction;
 import consulo.it.AllowLogError;
 import consulo.it.CodeInsightTestFixture;
 import consulo.it.HeadlessProjectExtension;
+import consulo.it.HeadlessProjects;
+import consulo.javascript.client.module.extension.ClientJavaScriptModuleExtension;
+import consulo.javascript.client.module.sdk.ClientJavaScriptSdks;
 import consulo.language.inject.InjectedLanguageManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiFile;
@@ -66,6 +69,9 @@ public class VueModuleExtensionTest {
         // no JavaScript extension: no standard library
         assertNull(ReadAction.compute(() -> findReference(file, offset).resolve()));
         enableVue(fixture.getModule());
+        // the standard library comes with the SDK of Web (created by the IDE, attached here)
+        ClientJavaScriptSdks.enableWeb(fixture.getModule(), ClientJavaScriptModuleExtension.DEFAULT_LIBRARIES);
+        HeadlessProjects.awaitIdle(fixture.getProject());
         // the root change recreates the PSI of the file
         VirtualFile virtualFile = file.getVirtualFile();
         assertNotNull(waitFor(() -> ReadAction.compute(() -> {

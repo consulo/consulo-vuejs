@@ -129,6 +129,12 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
+            <artifactId>consulo.javascript-web.browser.impl</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
             <artifactId>consulo.javascript-ecmascript.impl</artifactId>
             <version>${project.version}</version>
             <scope>test</scope>
