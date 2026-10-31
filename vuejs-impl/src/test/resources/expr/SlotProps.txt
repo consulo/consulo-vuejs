@@ -1,0 +1,5 @@
+JSFile:SlotProps.js
+  VueJSSlotPropsExpression
+    JSParameterListImpl(js.PARAMETER_LIST)
+      JSParameterImpl(js.FORMAL_PARAMETER)
+        PsiElement(IDENTIFIER)('props')

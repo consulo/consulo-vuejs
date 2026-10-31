@@ -1,0 +1,72 @@
+plugin.name:
+  text: Vue.js
+filetype.vue.description:
+  text: Vue.js single-file component
+vue.parser.message.expected.comma.or.end.of.expression:
+  text: Expected comma or end of expression
+vue.parser.message.expected.end.of.expression:
+  text: Expected end of expression
+vue.parser.message.expected.in.or.of:
+  text: '''in'' or ''of'' expected'
+vue.parser.message.statements.not.allowed:
+  text: Statements are not allowed in Vue expressions
+vue.project.generator.name:
+  text: Vue.js Application
+vue.project.generator.typescript:
+  text: TypeScript
+vue.project.generator.router:
+  text: Vue Router
+vue.project.generator.pinia:
+  text: Pinia
+vue.project.generator.eslint:
+  text: ESLint
+vue.project.generator.nuxt.name:
+  text: Nuxt Application
+action.create.vue.single.file.comp.text:
+  text: Vue Component
+vue.create.single.file.component.action.dialog.title:
+  text: New {0}
+vue.create.single.file.component.action.name:
+  text: Create Vue Component File "{0}"
+vue.create.single.file.component.template.class.api:
+  text: Class API
+vue.create.single.file.component.template.composition.api:
+  text: Composition API
+vue.create.single.file.component.template.options.api:
+  text: Options API
+vue.inspection.group.name:
+  text: Vue
+vue.inspection.display.name.data.function:
+  text: Data function
+vue.inspection.display.name.duplicate.tag:
+  text: Duplicate template/script tag
+vue.inspection.display.name.missing.component.import:
+  text: Missing component import
+vue.inspection.display.name.unresolved.filter:
+  text: Unresolved filter
+vue.inspection.message.data.property.should.be.function:
+  text: Data property should be a function
+vue.inspection.message.duplicate.tag:
+  text: Duplicated top-level tag {0}
+vue.inspection.message.missing.component.import:
+  text: Component {0} is not imported
+vue.inspection.message.unresolved.filter:
+  text: Unresolved filter {0}
+vue.quickfix.import.component.name:
+  text: Import "{0}" component
+vue.quickfix.wrap.with.function.text:
+  text: Wrap data object in function
+vue.inspection.display.name.unrecognized.slot:
+  text: Unrecognized slot
+vue.inspection.display.name.unrecognized.directive:
+  text: Unrecognized directive
+vue.inspection.message.unrecognized.slot:
+  text: Unrecognized slot {0}
+vue.inspection.message.unrecognized.directive:
+  text: Unrecognized directive {0}
+vue.quickfix.remove.tag.text:
+  text: "Remove <{0}> tag"
+vue.inspection.display.name.deprecated.symbol:
+  text: Deprecated symbol
+vue.inspection.message.deprecated.symbol:
+  text: "{0} is deprecated"

@@ -1,0 +1,1 @@
+{ active: isActive, 'text-danger': hasError }

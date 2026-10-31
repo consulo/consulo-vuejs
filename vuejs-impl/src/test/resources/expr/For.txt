@@ -1,0 +1,10 @@
+JSFile:For.js
+  VueJSVForExpression
+    JSVarStatementImpl(js.VAR_STATEMENT)
+      JSVariableImpl(js.VARIABLE)
+        PsiElement(IDENTIFIER)('item')
+    PsiWhiteSpace(' ')
+    PsiElement(IN_KEYWORD)('in')
+    PsiWhiteSpace(' ')
+    JSReferenceExpressionImpl(REFERENCE_EXPRESSION)
+      PsiElement(IDENTIFIER)('items')

@@ -1,0 +1,17 @@
+JSFile:ForWithIndex.js
+  VueJSVForExpression
+    JSParenthesizedExpressionImpl(PARENTHESIZED_EXPRESSION)
+      PsiElement(LPAR)('(')
+      JSVarStatementImpl(js.VAR_STATEMENT)
+        JSVariableImpl(js.VARIABLE)
+          PsiElement(IDENTIFIER)('item')
+        PsiElement(COMMA)(',')
+        PsiWhiteSpace(' ')
+        JSVariableImpl(js.VARIABLE)
+          PsiElement(IDENTIFIER)('index')
+      PsiElement(RPAR)(')')
+    PsiWhiteSpace(' ')
+    PsiElement(IN_KEYWORD)('in')
+    PsiWhiteSpace(' ')
+    JSReferenceExpressionImpl(REFERENCE_EXPRESSION)
+      PsiElement(IDENTIFIER)('items')

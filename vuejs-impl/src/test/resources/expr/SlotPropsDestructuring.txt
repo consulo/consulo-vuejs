@@ -1,0 +1,17 @@
+JSFile:SlotPropsDestructuring.js
+  VueJSSlotPropsExpression
+    JSParameterListImpl(js.PARAMETER_LIST)
+      JavaScriptDestructuringParameterImpl(DESTRUCTURING_PARAMETER)
+        JavaSciptDestructuringObjectImpl(DESTRUCTURING_OBJECT)
+          PsiElement(LBRACE)('{')
+          PsiWhiteSpace(' ')
+          JavaScriptDestructuringShorthandedPropertyImpl(DESTRUCTURING_SHORTHANDED_PROPERTY)
+            JSParameterImpl(js.FORMAL_PARAMETER)
+              PsiElement(IDENTIFIER)('item')
+          PsiElement(COMMA)(',')
+          PsiWhiteSpace(' ')
+          JavaScriptDestructuringShorthandedPropertyImpl(DESTRUCTURING_SHORTHANDED_PROPERTY)
+            JSParameterImpl(js.FORMAL_PARAMETER)
+              PsiElement(IDENTIFIER)('index')
+          PsiWhiteSpace(' ')
+          PsiElement(RBRACE)('}')

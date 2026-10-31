@@ -1,0 +1,25 @@
+JSFile:Filters.js
+  JSExpressionStatementImpl(EXPRESSION_STATEMENT)
+    VueJSFilterExpression:VUE_JS:FILTER_EXPRESSION
+      VueJSFilterExpression:VUE_JS:FILTER_EXPRESSION
+        JSReferenceExpressionImpl(REFERENCE_EXPRESSION)
+          PsiElement(IDENTIFIER)('message')
+        PsiWhiteSpace(' ')
+        PsiElement(OR)('|')
+        PsiWhiteSpace(' ')
+        VueJSFilterReferenceExpression
+          PsiElement(IDENTIFIER)('capitalize')
+      PsiWhiteSpace(' ')
+      PsiElement(OR)('|')
+      PsiWhiteSpace(' ')
+      VueJSFilterReferenceExpression
+        PsiElement(IDENTIFIER)('wrap')
+      VueJSFilterExpression:VUE_JS:FILTER_ARGUMENTS_LIST
+        PsiElement(LPAR)('(')
+        JSLiteralExpressionImpl(LITERAL_EXPRESSION)
+          PsiElement(STRING_LITERAL)(''['')
+        PsiElement(COMMA)(',')
+        PsiWhiteSpace(' ')
+        JSLiteralExpressionImpl(LITERAL_EXPRESSION)
+          PsiElement(STRING_LITERAL)('']'')
+        PsiElement(RPAR)(')')

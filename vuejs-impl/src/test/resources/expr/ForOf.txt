@@ -1,0 +1,10 @@
+JSFile:ForOf.js
+  VueJSVForExpression
+    JSVarStatementImpl(js.VAR_STATEMENT)
+      JSVariableImpl(js.VARIABLE)
+        PsiElement(IDENTIFIER)('n')
+    PsiWhiteSpace(' ')
+    PsiElement(IDENTIFIER)('of')
+    PsiWhiteSpace(' ')
+    JSLiteralExpressionImpl(LITERAL_EXPRESSION)
+      PsiElement(NUMERIC_LITERAL)('10')

@@ -1,0 +1,9 @@
+JSFile:StatementsNotAllowed.js
+  JSExpressionStatementImpl(EXPRESSION_STATEMENT)
+    JSReferenceExpressionImpl(REFERENCE_EXPRESSION)
+      PsiElement(IDENTIFIER)('a')
+  PsiErrorElement:[consulo.vuejs.VueLocalize@vue.parser.message.statements.not.allowed]
+    PsiElement(SEMICOLON)(';')
+  PsiWhiteSpace(' ')
+  JSReferenceExpressionImpl(REFERENCE_EXPRESSION)
+    PsiElement(IDENTIFIER)('b')
