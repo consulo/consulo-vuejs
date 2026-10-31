@@ -20,8 +20,9 @@ import consulo.module.content.layer.ModifiableRootModel;
 import consulo.nodejs.packages.detect.NpmModuleExtensionDetector;
 import consulo.nodejs.packages.detect.NpmModuleExtensions;
 import consulo.virtualFileSystem.VirtualFile;
-import org.jetbrains.vuejs.libraries.nuxt.NuxtLibraryContributor;
 import org.jetbrains.vuejs.module.extension.VueModuleExtension;
+import org.jetbrains.vuejs.module.extension.VueNpmModuleExtensionDetector;
+import consulo.javascript.module.declarations.JavaScriptDeclarations;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -122,9 +123,10 @@ public class VueModuleExtensionTest {
         fixture.addFileToProject("nuxt.config.ts", "export default defineNuxtConfig({});");
         fixture.addFileToProject(".nuxt/types/imports.d.ts", imports);
         Module module = fixture.getModule();
-        assertTrue(ReadAction.compute(() -> new NuxtLibraryContributor().getFiles(module)).isEmpty());
+        assertTrue(ReadAction.compute(() -> JavaScriptDeclarations.getRoots(ModuleRootManager.getInstance(module))).isEmpty());
         enableVue(module);
-        List<String> files = ReadAction.compute(() -> new NuxtLibraryContributor().getFiles(module).stream().map(VirtualFile::getPath).toList());
+        // the declarations entry of the module: the existing one of the generated files
+        List<String> files = ReadAction.compute(() -> JavaScriptDeclarations.getRoots(ModuleRootManager.getInstance(module)).stream().map(VirtualFile::getPath).toList());
         assertEquals(1, files.size(), files.toString());
         assertTrue(files.get(0).endsWith(".nuxt/types/imports.d.ts"), files.toString());
         // the declare global of the generated file in a template
@@ -139,10 +141,16 @@ public class VueModuleExtensionTest {
         assertEquals("imports.d.ts", ReadAction.compute(() -> resolved.getContainingFile().getName()));
     }
 
+    /**
+     * Like the import of the package: the extension, then the configuration of the detector (the Nuxt declarations).
+     */
     private static void enableVue(Module module) {
         WriteAction.run(() -> {
             ModifiableRootModel model = ModuleRootManager.getInstance(module).getModifiableModel();
             NpmModuleExtensions.enableWithParents(model, VueModuleExtension.ID);
+            for (VirtualFile root : model.getContentRoots()) {
+                new VueNpmModuleExtensionDetector().configure(model, root);
+            }
             model.commit();
         });
     }
