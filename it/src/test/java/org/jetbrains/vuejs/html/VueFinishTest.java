@@ -5,10 +5,10 @@ import consulo.application.ReadAction;
 import consulo.it.AllowLogError;
 import consulo.it.CodeInsightTestFixture;
 import consulo.it.HeadlessProjectExtension;
+import consulo.it.HighlightFix;
 import consulo.language.editor.impl.internal.inspection.scheme.InspectionProfileImpl;
 import consulo.language.editor.inspection.InspectionTool;
 import consulo.language.editor.inspection.scheme.InspectionProjectProfileManager;
-import consulo.language.editor.intention.IntentionAction;
 import consulo.language.editor.rawHighlight.HighlightInfo;
 import consulo.language.inject.InjectedLanguageManager;
 import consulo.language.psi.PsiDocumentManager;
@@ -226,19 +226,20 @@ public class VueFinishTest {
         enable(fixture, List.of(DuplicateTagInspection.class));
         Project project = fixture.getProject();
         PsiFile file = fixture.configureByText("Duplicate.vue", "<template><a/></template>\n<template><b/></template>\n<script></script>\n");
-        IntentionAction fix = null;
+        HighlightFix removeTag = null;
         for (HighlightInfo info : fixture.doHighlighting()) {
             // the second <template>
             if (info.getStartOffset() > 10 && String.valueOf(info.getDescription().get()).contains("duplicate.tag")) {
-                List<IntentionAction> fixes = new ArrayList<>();
-                info.forEachQuickFix((action, range) -> fixes.add(action));
-                fix = fixes.stream().filter(action -> action.getText().get().contains("remove.tag")).findFirst().orElse(null);
+                removeTag = fixture.getFixes(info).stream()
+                    .filter(fix -> fix.getText().get().contains("remove.tag"))
+                    .findFirst()
+                    .orElse(null);
             }
         }
-        assertNotNull(fix);
-        IntentionAction action = fix;
+        assertNotNull(removeTag);
+        HighlightFix fix = removeTag;
         project.getUIAccess().giveAndWait(() -> CommandProcessor.getInstance().newCommand().project(project).inWriteAction().run(() -> {
-            action.invoke(project, null, file);
+            fix.apply();
             PsiDocumentManager.getInstance(project).commitAllDocuments();
         }));
         assertEquals("<template><a/></template>\n<script></script>\n", ReadAction.compute(file::getText));
@@ -267,20 +268,20 @@ public class VueFinishTest {
         enable(fixture, List.of(inspection));
         Project project = fixture.getProject();
         PsiFile file = fixture.configureByText("App.vue", text);
-        List<IntentionAction> actions = new ArrayList<>();
+        List<HighlightFix> fixes = new ArrayList<>();
         for (HighlightInfo info : fixture.doHighlighting()) {
             if (file.getText().substring(info.getStartOffset(), info.getEndOffset()).equals(problemText)) {
-                info.forEachQuickFix((action, range) -> {
-                    if (action.getText().get().contains(fixKey) && !actions.contains(action)) {
-                        actions.add(action);
+                for (HighlightFix fix : fixture.getFixes(info)) {
+                    if (fix.getText().get().contains(fixKey) && !fixes.contains(fix)) {
+                        fixes.add(fix);
                     }
-                });
+                }
             }
         }
-        assertEquals(1, actions.size(), "fixes of " + problemText + ": " + actions);
-        IntentionAction action = actions.get(0);
+        assertEquals(1, fixes.size(), "fixes of " + problemText + ": " + fixes);
+        HighlightFix fix = fixes.get(0);
         project.getUIAccess().giveAndWait(() -> CommandProcessor.getInstance().newCommand().project(project).inWriteAction().run(() -> {
-            action.invoke(project, null, file);
+            fix.apply();
             PsiDocumentManager.getInstance(project).commitAllDocuments();
         }));
         return ReadAction.compute(file::getText);
